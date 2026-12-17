@@ -1,0 +1,9 @@
+{
+  "geode": "6.1.0",
+  "gd": { "win": "2.2091", "android": "2.2091", "mac": "2.2091", "ios": "2.2091" },
+  "id": "miusuario.decokit",
+  "name": "DecoKit",
+  "version": "v0.1.0",
+  "developer": "miusuario",
+  "description": "Guarda plantillas de decoracion y aplicalas a un layout."
+}
