@@ -1,0 +1,30 @@
+name: Compilar
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: windows-latest, target: Win64 }
+          - { os: ubuntu-latest, target: Android64 }
+          - { os: ubuntu-latest, target: Android32 }
+          - { os: macos-latest, target: macOS }
+          - { os: macos-latest, target: iOS }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: geode-sdk/build-geode-mod@main
+        with:
+          combine: true
+          target: ${{ matrix.target }}
+  package:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: geode-sdk/build-geode-mod/combine@main
+        id: build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DecoKit
+          path: ${{ steps.build.outputs.build-output }}
